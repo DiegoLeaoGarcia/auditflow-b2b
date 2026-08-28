@@ -58,6 +58,10 @@ Floot, React, TypeScript, PostgreSQL, SQL, n8n, Docker, ngrok, APIs REST, webhoo
   <img src="docs/screenshots/n8n-workflow.svg" alt="Workflow n8n do AuditFlow" width="100%">
 </p>
 
+### Vídeo curto
+
+[▶ Assistir à demonstração do AuditFlow](demo/auditflow-demo.mp4)
+
 ## Regras demonstrativas
 
 | Condição | Resultado |
