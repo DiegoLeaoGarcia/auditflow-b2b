@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" role="img" aria-labelledby="title desc">
+  <title id="title">Workflow n8n do AuditFlow</title>
+  <desc id="desc">Diagrama do webhook, processamento JavaScript, decisões de auditoria e callback para o Floot.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="9" stdDeviation="12" flood-color="#000" flood-opacity=".3"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#55d7ff"/></marker>
+  </defs>
+  <rect width="1440" height="720" rx="22" fill="url(#bg)"/>
+  <text x="72" y="78" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="700">AuditFlow · Workflow de Auditoria Fiscal</text>
+  <text x="72" y="112" fill="#94a3b8" font-family="Arial, sans-serif" font-size="16">Webhook → normalização → regras → atualização segura do portal</text>
+  <g fill="none" stroke="#55d7ff" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M270 350H365"/>
+    <path d="M575 350H670"/>
+    <path d="M830 350C900 350 875 230 960 230"/>
+    <path d="M830 350H960"/>
+    <path d="M830 350C900 350 875 500 960 500"/>
+    <path d="M1180 230C1260 230 1220 350 1290 350"/>
+    <path d="M1180 350H1290"/>
+    <path d="M1180 500C1260 500 1220 350 1290 350"/>
+  </g>
+  <g filter="url(#shadow)" font-family="Arial, sans-serif">
+    <g transform="translate(70 285)"><rect width="200" height="130" rx="16" fill="#fff"/><circle cx="38" cy="40" r="18" fill="#ea4b71"/><text x="68" y="46" fill="#182234" font-size="18" font-weight="700">Webhook</text><text x="25" y="88" fill="#64748b" font-size="14">POST /auditoria</text><text x="25" y="110" fill="#64748b" font-size="13">Recebe a nota fiscal</text></g>
+    <g transform="translate(365 285)"><rect width="210" height="130" rx="16" fill="#fff"/><rect x="22" y="22" width="38" height="38" rx="9" fill="#f5c542"/><text x="78" y="46" fill="#182234" font-size="18" font-weight="700">JavaScript</text><text x="25" y="88" fill="#64748b" font-size="14">Calcula imposto 7%</text><text x="25" y="110" fill="#64748b" font-size="13">Normaliza os campos</text></g>
+    <g transform="translate(670 285)"><rect width="160" height="130" rx="16" fill="#fff"/><path d="M38 22 60 42 38 62 16 42z" fill="#55d7ff"/><text x="78" y="46" fill="#182234" font-size="18" font-weight="700">Regras</text><text x="25" y="88" fill="#64748b" font-size="14">Valor e imposto</text><text x="25" y="110" fill="#64748b" font-size="13">Classificação</text></g>
+    <g transform="translate(960 165)"><rect width="220" height="130" rx="16" fill="#fff"/><rect x="22" y="22" width="38" height="38" rx="19" fill="#f59e0b"/><text x="76" y="45" fill="#182234" font-size="17" font-weight="700">Divergência</text><text x="25" y="88" fill="#64748b" font-size="14">Nota excede contrato</text><text x="25" y="110" fill="#64748b" font-size="13">Status de bloqueio</text></g>
+    <g transform="translate(960 285)"><rect width="220" height="130" rx="16" fill="#fff"/><rect x="22" y="22" width="38" height="38" rx="19" fill="#22c55e"/><text x="76" y="45" fill="#182234" font-size="17" font-weight="700">Aprovado</text><text x="25" y="88" fill="#64748b" font-size="14">Dentro das regras</text><text x="25" y="110" fill="#64748b" font-size="13">Liberado para pagamento</text></g>
+    <g transform="translate(960 435)"><rect width="220" height="130" rx="16" fill="#fff"/><rect x="22" y="22" width="38" height="38" rx="19" fill="#ef4444"/><text x="76" y="45" fill="#182234" font-size="17" font-weight="700">Erro de imposto</text><text x="25" y="88" fill="#64748b" font-size="14">Diferença acima de R$ 0,01</text><text x="25" y="110" fill="#64748b" font-size="13">Status de bloqueio</text></g>
+    <g transform="translate(1260 285)"><rect width="130" height="130" rx="16" fill="#087ea4"/><text x="65" y="48" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Callback</text><text x="65" y="80" text-anchor="middle" fill="#d9f4ff" font-size="13">Portal Floot</text><text x="65" y="103" text-anchor="middle" fill="#d9f4ff" font-size="12">status + logs</text></g>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="13" font-weight="700"><text x="878" y="222" fill="#fbbf24">VALOR EXCEDIDO</text><text x="878" y="341" fill="#86efac">VALIDADO</text><text x="872" y="492" fill="#fca5a5">IMPOSTO DIVERGENTE</text></g>
+  <text x="72" y="662" fill="#64748b" font-family="Arial, sans-serif" font-size="14">Diagrama gerado a partir do workflow exportado do n8n · Credenciais mantidas fora do repositório</text>
+</svg>
