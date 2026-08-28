@@ -1,0 +1,24 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# n8n local data
+.n8n/
+n8n_data/
+
+# Dependencies and build artifacts
+node_modules/
+dist/
+build/
+coverage/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
