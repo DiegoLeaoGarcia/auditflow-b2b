@@ -1,0 +1,11 @@
+{
+  "id": "demo-divergencia-001",
+  "cnpjFornecedor": "12.345.678/0001-90",
+  "numeroNota": "NF-DEMO-DIVERGENCIA-001",
+  "fornecedor": "Nexa Tecnologia Ltda.",
+  "valorNota": 600000,
+  "valorContratado": 500000,
+  "impostoRetidoDeclarado": 42000,
+  "status": "Pendente",
+  "callbackUrl": "https://SEU-PROJETO.floot.app/_api/auditoria/resultado"
+}
