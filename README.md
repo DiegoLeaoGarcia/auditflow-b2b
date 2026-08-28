@@ -40,7 +40,17 @@ Floot, React, TypeScript, PostgreSQL, SQL, n8n, Docker, ngrok, APIs REST, webhoo
 
 ## Demonstração visual
 
-As capturas oficiais do painel do fornecedor, dashboard financeiro e workflow n8n serão mantidas em `docs/screenshots/`. A demonstração executável permanece no preview autenticado do Floot enquanto a publicação permanente não estiver habilitada no plano da plataforma.
+### Painel do fornecedor
+
+<p align="center">
+  <img src="docs/screenshots/painel-fornecedor.jpg" alt="Painel do fornecedor do AuditFlow" width="100%">
+</p>
+
+### Dashboard financeiro
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-financeiro.jpg" alt="Dashboard financeiro do AuditFlow" width="100%">
+</p>
 
 ### Workflow de auditoria
 
