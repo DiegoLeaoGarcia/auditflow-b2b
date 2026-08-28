@@ -1,0 +1,332 @@
+{
+  "name": "Auditoria Fiscal B2B",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "auditoria",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "be61889d-7cec-4ebd-96bf-e730ebdec1c7",
+      "name": "Webhook",
+      "webhookId": "5cd7abf7-25f5-44d8-a991-004e96d10ee4"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body ?? $json;\n\nconst valorNota = Number(body.valorNota);\nconst impostoDeclarado = Number(body.impostoRetidoDeclarado);\nconst valorContratado = Number(body.valorContratado);\n\nconst impostoEsperado = Number((valorNota * 0.07).toFixed(2));\nconst diferencaImposto = Number(\n  Math.abs(impostoDeclarado - impostoEsperado).toFixed(2)\n);\n\nreturn [\n  {\n    json: {\n      id: String(body.id),\n      cnpjFornecedor: body.cnpjFornecedor,\n      numeroNota: body.numeroNota,\n      fornecedor: body.fornecedor,\n      valorNota,\n      valorContratado,\n      impostoRetidoDeclarado: impostoDeclarado,\n      impostoEsperado,\n      diferencaImposto,\n      valorExcedeContrato: valorNota > valorContratado,\n      callbackUrl: body.callbackUrl,\n      statusOriginal: body.status\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "829db1d7-c1c8-49cc-aa4a-2772d60d114a",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bc778296-1458-4642-b9db-3d0371fd5c11",
+              "leftValue": "={{ $json.valorExcedeContrato }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "4cb4f3b0-942c-4c3e-a963-bdf83d0fe6fb",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "58edf11a-25fe-40d3-8269-62ac34a9f703",
+              "leftValue": "={{ $json.diferencaImposto }}",
+              "rightValue": 0.01,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        96
+      ],
+      "id": "92dc4b27-bf88-4af9-a569-21f1a6de53fa",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cdc0c559-09d4-4db0-b72a-6f099121b7a7",
+              "name": "status",
+              "value": "Divergência de Valor",
+              "type": "string"
+            },
+            {
+              "id": "d596e0a0-2709-443a-8b83-f2ef0ef99103",
+              "name": "logsAuditoria",
+              "value": "={{ `Nota ${$json.numeroNota} bloqueada: valor de R$ ${$json.valorNota.toFixed(2)} superior ao contrato de R$ ${$json.valorContratado.toFixed(2)}.` }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        -80
+      ],
+      "id": "f68b9d4f-9260-45e8-a97e-8ea93e023383",
+      "name": "Divergencia de Valor"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0c4db0f-8489-445d-b436-8d2b456542b8",
+              "name": "status",
+              "value": "Aprovado para Pagamento",
+              "type": "string"
+            },
+            {
+              "id": "d7591f35-460b-46e1-88f8-77211086ff13",
+              "name": "logsAuditoria",
+              "value": "={{ `Nota ${$json.numeroNota} aprovada: valor dentro do limite contratual e imposto retido validado em R$ ${$json.impostoEsperado.toFixed(2)}.` }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        192
+      ],
+      "id": "b5e6b94b-13d0-4d12-8599-4302680fd444",
+      "name": "Aprovado Para Pagamento"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.callbackUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-audit-token",
+              "value": "={{ $env.AUDIT_CALLBACK_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "status",
+              "value": "={{ $json.status }}"
+            },
+            {
+              "name": "logsAuditoria",
+              "value": "={{ $json.logsAuditoria }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1120,
+        192
+      ],
+      "id": "5a86c36f-3dd5-44ca-83f0-0bcac66ec305",
+      "name": "Atualizar Portal Floot"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1688f7f-8065-4a1b-a2ef-57cea386f80b",
+              "name": "status",
+              "value": "Erro de Imposto",
+              "type": "string"
+            },
+            {
+              "id": "d898cb0d-3fc7-46af-9a83-595afc1ec340",
+              "name": "logsAuditoria",
+              "value": "={{ `Nota ${$json.numeroNota} bloqueada: imposto declarado de R$ ${$json.impostoRetidoDeclarado.toFixed(2)}, imposto esperado de R$ ${$json.impostoEsperado.toFixed(2)} e diferença de R$ ${$json.diferencaImposto.toFixed(2)}.` }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        880,
+        0
+      ],
+      "id": "2997cc3e-a308-4251-a017-8f298267b917",
+      "name": "Erro de Imposto"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Divergencia de Valor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Erro de Imposto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aprovado Para Pagamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aprovado Para Pagamento": {
+      "main": [
+        [
+          {
+            "node": "Atualizar Portal Floot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Divergencia de Valor": {
+      "main": [
+        [
+          {
+            "node": "Atualizar Portal Floot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Erro de Imposto": {
+      "main": [
+        [
+          {
+            "node": "Atualizar Portal Floot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
