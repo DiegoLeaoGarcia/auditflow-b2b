@@ -1,0 +1,11 @@
+{
+  "id": "demo-imposto-001",
+  "cnpjFornecedor": "12.345.678/0001-90",
+  "numeroNota": "NF-DEMO-IMPOSTO-001",
+  "fornecedor": "Nexa Tecnologia Ltda.",
+  "valorNota": 1000,
+  "valorContratado": 500000,
+  "impostoRetidoDeclarado": 20,
+  "status": "Pendente",
+  "callbackUrl": "https://SEU-PROJETO.floot.app/_api/auditoria/resultado"
+}
