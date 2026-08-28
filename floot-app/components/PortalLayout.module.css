@@ -1,0 +1,9 @@
+.app{min-height:100vh;background:var(--background);color:var(--foreground);font-family:var(--font-family-base)}
+.header{height:4.5rem;background:var(--sidebar);color:var(--sidebar-foreground);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1rem,4vw,3rem);gap:var(--spacing-4)}
+.brand{display:flex;align-items:center;gap:var(--spacing-3);color:inherit;text-decoration:none}
+.brand>span{width:2.5rem;height:2.5rem;border-radius:var(--radius);display:grid;place-items:center;background:var(--primary)}
+.brand div{display:grid}.brand strong{font-family:var(--font-family-display);font-size:1.15rem}.brand small{font-size:.65rem;opacity:.7;text-transform:uppercase;letter-spacing:.1em}
+.header nav{display:flex;gap:var(--spacing-2)}
+.header nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:var(--spacing-2);font-size:.82rem;font-weight:600;padding:.65rem .8rem;border-radius:var(--radius);opacity:.7}
+.header nav a:hover,.header nav .active{background:rgba(255,255,255,.1);opacity:1}
+@media(max-width:520px){.brand div{display:none}.header nav a{font-size:.72rem;padding:.6rem}.header{padding:0 .75rem}}

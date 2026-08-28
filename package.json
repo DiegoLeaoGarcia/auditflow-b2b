@@ -1,0 +1,14 @@
+{
+  "name": "auditflow-b2b-quality-gates",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "validate:workflow": "node scripts/validate-workflow.mjs",
+    "validate": "npm run test && npm run validate:workflow"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

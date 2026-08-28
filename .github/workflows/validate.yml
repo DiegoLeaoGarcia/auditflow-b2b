@@ -1,0 +1,39 @@
+name: Quality Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Tests, JSON and Docker Compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Validate n8n workflow
+        run: npm run validate:workflow
+
+      - name: Validate every JSON file
+        run: find . -type f -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 jq empty
+
+      - name: Validate Docker Compose
+        env:
+          N8N_ENCRYPTION_KEY: ci-only-encryption-key
+          AUDIT_CALLBACK_TOKEN: ci-only-callback-token
+        run: docker compose -f docker-compose.yml config --quiet

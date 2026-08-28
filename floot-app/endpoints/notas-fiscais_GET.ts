@@ -1,0 +1,4 @@
+import superjson from "superjson";
+import { db } from "../helpers/db";
+import { OutputType } from "./notas-fiscais_GET.schema";
+export async function handle(){try{const rows=await db.selectFrom("notasFiscais").innerJoin("contratos","contratos.cnpj","notasFiscais.cnpjFornecedor").select(["notasFiscais.id","notasFiscais.numeroNota","notasFiscais.cnpjFornecedor","contratos.fornecedor","notasFiscais.valorNota","notasFiscais.impostoRetidoDeclarado","notasFiscais.status","notasFiscais.logsAuditoria","notasFiscais.dataEnvio"]).orderBy("notasFiscais.dataEnvio","desc").execute();const result=rows.map(r=>({...r,id:String(r.id),valorNota:String(r.valorNota),impostoRetidoDeclarado:String(r.impostoRetidoDeclarado),dataEnvio:r.dataEnvio.toISOString()})) satisfies OutputType;return new Response(superjson.stringify(result))}catch(e){return new Response(superjson.stringify({error:e instanceof Error?e.message:"Erro ao carregar notas."}),{status:500})}}

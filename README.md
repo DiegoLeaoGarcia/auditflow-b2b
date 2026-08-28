@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="assets/auditflow-cover.svg" alt="AuditFlow — Portal de Auditoria Fiscal B2B" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/DiegoLeaoGarcia/auditflow-b2b/actions/workflows/validate.yml"><img src="https://github.com/DiegoLeaoGarcia/auditflow-b2b/actions/workflows/validate.yml/badge.svg" alt="Quality Gate"></a>
+  <img src="https://img.shields.io/badge/Floot-Full--Stack-087ea4" alt="Floot">
+  <img src="https://img.shields.io/badge/n8n-Automation-ea4b71" alt="n8n">
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-336791" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/Docker-Local%20Runtime-2496ed" alt="Docker">
+</p>
+
 # AuditFlow — Portal de Auditoria Fiscal B2B
 
 Projeto full stack corporativo que recebe notas fiscais de fornecedores, registra os dados em PostgreSQL, executa regras automatizadas de auditoria no n8n e devolve o resultado ao dashboard financeiro.
@@ -26,6 +38,10 @@ flowchart TD
 
 Floot, React, TypeScript, PostgreSQL, SQL, n8n, Docker, ngrok, APIs REST, webhooks, JSON, JavaScript e validação de dados.
 
+## Demonstração visual
+
+As capturas oficiais do painel do fornecedor, dashboard financeiro e workflow n8n serão mantidas em `docs/screenshots/`. A demonstração executável permanece no preview autenticado do Floot enquanto a publicação permanente não estiver habilitada no plano da plataforma.
+
 ## Regras demonstrativas
 
 | Condição | Resultado |
@@ -51,6 +67,17 @@ auditflow-b2b/
 │   └── erro-imposto.json
 ├── n8n/
 │   └── auditflow-auditoria-fiscal-b2b.json
+├── floot-app/
+│   ├── components/
+│   ├── endpoints/
+│   ├── helpers/
+│   └── pages/
+├── src/
+│   └── audit-rules.mjs
+├── tests/
+│   └── audit-rules.test.mjs
+├── .github/workflows/
+│   └── validate.yml
 ├── .env.example
 ├── docker-compose.yml
 ├── LICENSE
@@ -99,9 +126,22 @@ O arquivo `database/schema.sql` documenta o modelo utilizado. `database/seed.sql
 
 Use os três payloads em `examples/` para verificar cada ramificação. Confirme no n8n em **Executions** e depois atualize o dashboard financeiro.
 
+Os testes automatizados das regras podem ser executados sem dependências externas:
+
+```bash
+npm test
+npm run validate:workflow
+```
+
+O GitHub Actions repete esses testes, valida todos os JSONs e executa `docker compose config` a cada push e pull request.
+
+## Código Floot
+
+A pasta `floot-app/` contém um snapshot do código customizado usado no projeto: páginas React/TypeScript, estilos, componentes necessários, endpoints, schemas e helpers do banco. Os componentes genéricos não utilizados e arquivos internos gerados pela plataforma foram omitidos para manter o repositório focado e auditável.
+
 ## Limitações do portfólio
 
-Este repositório documenta a arquitetura, o workflow e a infraestrutura local. A aplicação visual e sua API foram construídas no Floot e dependem do projeto correspondente na plataforma. O ngrok é usado apenas como túnel de demonstração local.
+O código da aplicação foi criado no ambiente gerenciado do Floot; o snapshot incluído documenta a implementação customizada, mas não substitui o runtime proprietário da plataforma. O ngrok é usado apenas como túnel de demonstração local.
 
 ## English summary
 
